@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#35131f">
+  <title>24 дня тепла ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+    :root {
+      --gold: #e6c27a;
+      --cream: #fff8ed;
+      --wine: #741e32;
+      --dark: #35131f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Manrope', sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at top, #8b3045, transparent 60%),
+        linear-gradient(145deg, #240e19, #54192c, #24101c);
+      overflow-x: hidden;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snow span {
+      position: absolute;
+      top: -20px;
+      color: white;
+      opacity: .55;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 950px;
+      margin: auto;
+      padding: 45px 20px 60px;
+      text-align: center;
+    }
+
+    .heart {
+      color: var(--gold);
+      font-size: 30px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      50% { transform: scale(1.15); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(35px, 7vw, 61px);
+      line-height: 1.15;
+      color: var(--gold);
+      margin: 15px 0;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #f5dfd0;
+      max-width: 590px;
+      margin: 15px auto 35px;
+    }
+
+    .names {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      margin: 25px 0;
+    }
+
+    .date-label {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 3px;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+      max-width: 720px;
+      margin: 35px auto;
+    }
+
+    .door {
+      min-height: 105px;
+      border: 1px solid rgba(230,194,122,.55);
+      border-radius: 15px;
+      background: linear-gradient(145deg,#87384b,#4c1b2e);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      cursor: pointer;
+      transition: .25s;
+      box-shadow: 0 6px 18px #16071166;
+    }
+
+    .door:hover:not(:disabled) {
+      transform: translateY(-5px) scale(1.03);
+      background: #9d4657;
+    }
+
+    .door:focus-visible,
+    .close:focus-visible {
+      outline: 3px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    .door:disabled {
+      cursor: not-allowed;
+      opacity: .42;
+    }
+
+    .door small {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      margin-top: 7px;
+    }
+
+    .note {
+      color: #f1d8ca;
+      font-size: 13px;
+      margin: 15px;
+    }
+
+    footer {
+      margin-top: 55px;
+      color: #e8cbbd;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    footer strong { color: var(--gold); }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      background: #10070ddc;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.show { display: flex; }
+
+    .message {
+      width: 100%;
+      max-width: 480px;
+      padding: 35px 27px;
+      background: linear-gradient(145deg,#fff5e7,#f4dfc9);
+      color: #542132;
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      box-shadow: 0 15px 60px #0008;
+      animation: appear .3s ease;
+    }
+
+    @keyframes appear {
+      from { transform: scale(.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .message h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 29px;
+      color: #8b3448;
+    }
+
+    .message-decoration {
+      font-size: 32px;
+      color: #bd8c4c;
+    }
+
+    .message p {
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .close {
+      margin-top: 15px;
+      border: 0;
+      border-radius: 30px;
+      background: #792c40;
+      color: white;
+      padding: 12px 28px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .signature {
+      margin-top: 25px;
+      color: #9a5361;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+
+    @media (max-width: 500px) {
+      .calendar { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+      .door { min-height: 85px; font-size: 24px; }
+      main { padding-top: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main>
+    <div class="heart" aria-hidden="true">♥</div>
+    <h1>24 дня тепла</h1>
+    <div class="names">Для Дарьи и Эдвинаса</div>
+
+    <p class="subtitle">
+      Дорогие мама и папа! ❤️<br>
+      Я приготовил для вас маленькое рождественское путешествие.
+      Каждый день открывайте одно окошко и находите
+      немного любви, вдохновения и хорошего настроения.
+      Пусть каждый день напоминает вам, как сильно я вас люблю.
+    </p>
+
+    <div class="date-label">ДЕКАБРЬ • 2026</div>
+    <div class="calendar" id="calendar" aria-label="Рождественский календарь"></div>
+
+    <p class="note">
+      ✨ Одно новое окошко каждый день. Нажмите на доступную дату!
+    </p>
+
+    <footer>
+      С любовью, благодарностью и самыми тёплыми пожеланиями.<br>
+      <strong>Ваш Эрык ❤️</strong><br>
+      Счастливого Рождества!
+    </footer>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dayTitle" aria-describedby="dayMessage" aria-hidden="true">
+    <div class="message">
+      <div class="message-decoration" aria-hidden="true">✦ ♥ ✦</div>
+      <h2 id="dayTitle"></h2>
+      <p id="dayMessage"></p>
+      <div class="signature">С любовью, Эрык ❤️</div>
+      <button class="close" id="closeMessage" type="button">Обнять вас ❤️</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "Мама и папа, помните: даже самые маленькие шаги ведут к большим мечтам. Не переставайте верить в себя. Я верю в вас!",
+      "Вы сильнее, чем думаете, и способны на большее, чем иногда себе представляете. Никогда не сомневайтесь в себе.",
+      "Пусть сегодня у вас будет хотя бы одна причина улыбнуться. Иногда именно маленькие моменты делают жизнь прекрасной.",
+      "Не забывайте отдыхать. Вы так много делаете для других, что заслуживаете времени и заботы для себя.",
+      "Каждый новый день — это новая возможность начать что-то прекрасное. Не бойтесь перемен!",
+      "Спасибо вам за то, что научили меня не сдаваться. Ваша сила и доброта вдохновляют меня каждый день.",
+      "Желаю вам спокойствия в душе, тепла в доме и уверенности в завтрашнем дне.",
+      "Никогда не поздно мечтать, учиться и пробовать что-то новое. Впереди ещё столько прекрасного!",
+      "Вы — команда. Держитесь друг за друга, поддерживайте друг друга и не забывайте смеяться вместе.",
+      "Даже когда день бывает трудным, помните: после зимы всегда приходит весна.",
+      "Я надеюсь, что вы чаще гордитесь собой. Вы делаете гораздо больше хорошего, чем сами замечаете.",
+      "Пусть в вашем доме всегда будет место для смеха, добрых разговоров и уютных вечеров.",
+      "Жизнь не обязана быть идеальной, чтобы быть прекрасной. Наслаждайтесь тем, что у вас уже есть.",
+      "Спасибо за вашу любовь, терпение и поддержку. Я не всегда говорю это, но очень ценю всё, что вы делаете.",
+      "Желаю вам смелости идти за своими мечтами и сил не останавливаться на полпути.",
+      "Пусть каждый ваш день будет наполнен маленькими радостями, приятными сюрпризами и хорошими новостями.",
+      "Вы заслуживаете счастья не когда-нибудь потом, а прямо сейчас. Позвольте себе радоваться жизни!",
+      "Помните, что вместе можно преодолеть очень многое. Ваша любовь и поддержка — настоящая сила.",
+      "Пусть все тревоги становятся меньше, а надежды и мечты — больше. Всё хорошее ещё впереди!",
+      "Сегодня я хочу напомнить вам, какие вы замечательные родители. Мне очень повезло, что именно вы мои мама и папа.",
+      "Пусть ваше сердце всегда остаётся молодым, глаза светятся радостью, а впереди ждёт много красивых моментов.",
+      "Не забывайте говорить друг другу добрые слова. Любовь живёт в маленьких ежедневных поступках.",
+      "Я желаю вам здоровья, спокойствия, исполнения желаний и бесконечного количества счастливых дней.",
+      "Дорогие мама и папа! Спасибо за всё, что вы мне дали. Вы — моя опора, моя семья и огромная часть моего счастья. Я люблю вас больше, чем могут выразить слова. С Рождеством! ❤️"
+    ];
+
+    const now = new Date();
+    const currentDay = now.getFullYear() === 2026 && now.getMonth() === 11
+      ? now.getDate()
+      : now.getFullYear() > 2026 ? 24 : 0;
+
+    const calendar = document.getElementById("calendar");
+    const modal = document.getElementById("modal");
+    const closeButton = document.getElementById("closeMessage");
+    let lastFocusedElement;
+
+    for (let day = 1; day <= messages.length; day++) {
+      const button = document.createElement("button");
+      const unlocked = day <= currentDay;
+      button.className = "door";
+      button.type = "button";
+      button.disabled = !unlocked;
+      button.setAttribute("aria-label", unlocked ? `Открыть ${day} декабря` : `${day} декабря — пока закрыто`);
+      button.innerHTML = unlocked
+        ? `${day}<small>✦ Открыть</small>`
+        : `🔒<small>${day} декабря</small>`;
+      button.addEventListener("click", () => openMessage(day));
+      calendar.appendChild(button);
+    }
+
+    function openMessage(day) {
+      if (day > currentDay || day < 1 || day > messages.length) return;
+
+      lastFocusedElement = document.activeElement;
+      document.getElementById("dayTitle").textContent = `День ${day} декабря ✨`;
+      document.getElementById("dayMessage").textContent = messages[day - 1];
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      closeButton.focus();
+    }
+
+    function closeMessage() {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+      lastFocusedElement?.focus();
+    }
+
+    closeButton.addEventListener("click", closeMessage);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeMessage();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("show")) {
+        closeMessage();
+      }
+    });
+
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 35; i++) {
+      const flake = document.createElement("span");
+      flake.textContent = "❄";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.fontSize = `${10 + Math.random() * 15}px`;
+      flake.style.animationDuration = `${7 + Math.random() * 12}s`;
+      flake.style.animationDelay = `${-Math.random() * 15}s`;
+      snow.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
